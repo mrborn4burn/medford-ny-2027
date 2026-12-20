@@ -160,12 +160,90 @@ body > .select2-container .select2-results__option--highlighted[aria-selected] {
   body > .select2-container .select2-results__option {padding:12px 11px;min-height:44px}
 }
 
-/*end-medford-s2-css*/</style></head>
+/*end-medford-s2-css*/#results{margin-top:18px}
+.metrics{grid-template-columns:minmax(310px,1fr) minmax(365px,1.36fr) minmax(290px,1fr)}
+.metrics .production{padding-bottom:12px}
+.typelist{display:grid;gap:2px;margin:8px -7px 0}
+.typelist button{width:100%;display:grid;grid-template-columns:9px 1fr 28px;gap:10px;align-items:center;justify-items:start;padding:5px 8px;font-size:13px;border-radius:6px;line-height:1.25}
+.typelist button:hover,.typelist button[aria-pressed=true]{background:#eff7fa;color:#07546c}
+.typelist button b{justify-self:end;font-size:14px}
+[data-kind=name]{--bg:#dcf5f0;--fg:#076358;--spot:#029d90}
+[data-kind=name_order]{--bg:#e3efff;--fg:#1d5293;--spot:#387cd2}
+[data-kind=order]{--bg:#efe9ff;--fg:#633daa;--spot:#885acc}
+[data-kind=common]{--bg:#eaf0f6;--fg:#465d73;--spot:#8b9eb3}
+.typelist .dot{width:9px;height:9px;background:var(--spot);border-radius:3px}
+.type-tag{display:inline-block;white-space:normal;line-height:1.35;font-size:12px;font-weight:600;background:var(--bg);color:var(--fg);padding:5px 10px;border-radius:7px;max-width:240px;vertical-align:middle;text-wrap:pretty}
+.inside .type-tag{max-width:100%;font-size:13px}
+.statuscol{min-width:179px;white-space:normal;width:24%}
+.person{width:30%}
+.qrtd{width:23%}
+.no-code{color:#61738a;font-weight:500}
+.idx small{white-space:nowrap}
+#pub p{margin:16px 0 8px}
+.live .white{margin-top:23px}
+.live .over,.live .white,.inside .solid{width:fit-content}
+.live small{max-width:195px}
+.live a.white,a.square,.inside a.solid{text-decoration:none}
+.inside a.solid{display:inline-flex;align-items:center;gap:6px}
+.inside .flex{margin:15px 0}
+a.square{display:inline-flex;align-items:center;justify-content:center}
+.sr{position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden}
+.qdata button{gap:7px}
+#description{white-space:pre-wrap}
+#lookup input{min-width:0}
+#legend button span{min-width:0}
+@media(min-width:1091px){
+ .filters.enhanced{grid-template-columns:minmax(240px,1.45fr) minmax(190px,1.2fr) minmax(138px,1fr) 140px 140px auto}
+}
+@media(max-width:1170px){
+ .metrics article{padding:15px}.metrics{grid-template-columns:1fr 1.35fr 1fr}
+ .typelist button{font-size:12px}.qdata button{font-size:12px}
+ .qrtd a.url span{display:none}.qrtd{min-width:127px;width:16%}.delivery{min-width:85px}
+}
+@media(max-width:1020px){
+ .metrics{grid-template-columns:1fr 1.25fr}
+ .live{grid-column:1/-1}.live .over,.live #pub{display:flex;gap:15px;align-items:center}
+ .live .over{width:100%;flex-wrap:wrap}.live .white{margin:0}.live .over #pub p{margin:0}
+ .live small{max-width:none}.live img{width:30%}
+ .tabs{flex-wrap:wrap;gap:6px}.actions{margin:0 0 9px 0}
+}
+@media(max-width:780px){
+ .metrics{grid-template-columns:1fr;gap:10px}.metrics article{padding:13px 15px}
+ .typelist button{font-size:13px}.typelist{margin-top:6px}
+ .live .over{display:grid;grid-template-columns:1fr auto;gap:4px}.live .eyebrow{grid-column:1/-1}
+ .live #pub{display:block}.live #pub b{font-size:23px}.live .over small{font-size:11px}
+ .qdata button{font-size:13px}.qdata{max-width:240px}.composition{justify-content:space-around}
+ .tabs nav{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;overflow:visible}
+ .tabs nav button:nth-child(n+1){grid-column:auto;flex-direction:row;height:40px;justify-content:space-between;font-size:12px;gap:3px}
+ .live .over #pub small{max-width:190px;font-size:10px}
+ nav button{height:42px;font-size:13px;justify-content:space-between;gap:3px}
+ #results{margin-top:12px}.counter{padding:6px 12px 10px;gap:5px}
+ .scroller:has(table:not(.wide)){overflow-x:hidden}
+ table:not(.wide),table:not(.wide) tbody{display:block}
+ table:not(.wide) thead{display:none}
+ table:not(.wide) tr{display:grid;grid-template-columns:1fr auto;align-items:center;padding:13px 14px 12px;gap:7px;border-top:1px solid var(--edge)}
+ table:not(.wide) td{display:block;padding:0;width:auto;min-width:0;border:0}
+ table:not(.wide) .idx{grid-area:1/1;font-size:11px;display:flex;align-items:center;gap:4px}
+ table:not(.wide) .idx small{display:inline;margin:0 0 0 4px;font-size:11px}
+ table:not(.wide) .delivery{grid-area:1/2;font-size:11px;text-align:right}
+ table:not(.wide) .delivery small{display:inline;margin-left:6px}
+ table:not(.wide) .person{grid-area:2/1/3/3;max-width:none}
+ table:not(.wide) .statuscol{grid-area:3/1/4/3;max-width:none}
+ table:not(.wide) .type-tag{max-width:100%}
+ table:not(.wide) .qrtd{grid-area:4/1}
+ table:not(.wide) .tools{grid-area:4/2}
+ .url span{display:none}
+ .title h1{font-size:23px}
+}
+@media(max-width:410px){.typelist button{font-size:12px}.live #pub small{max-width:138px}.tabs{padding:0 10px}nav button{font-size:12px}.qdata button{font-size:12px;gap:4px}.composition{gap:10px}}
+
+</style></head>
 <body><main id="gate"><small>MEDFORD &nbsp; / &nbsp; 2027</small><h1>Новогодние открытки</h1>
 <p id="message" role="status">Открываем отчёт…</p><noscript>Для просмотра включите JavaScript.</noscript></main>
 <script>
 'use strict';
 function init(D){
+
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 
@@ -185,196 +263,158 @@ const ext=(url,txt,cl='')=>`<a class="${cl}" href="${esc(url)}" target="_blank" 
 const square=(ic,title,attrs)=>`<button class="square" title="${esc(title)}" aria-label="${esc(title)}" ${attrs}>${icon(ic)}</button>`;
 const norm=x=>String(x??'').trim().toLocaleLowerCase('ru').replace(/ё/g,'е').replace(/[«»"“”]/g,'').replace(/\s+/g,' ');
 const fmt=a=>a.method==='mail'?'Отправка':a.method==='personal'?'Лично':'—';
-const labels={main:'Всё готово · перс',common:'Всё готово · общий',voice:'Ждём озвучку',allDrafts:'Черновик',pilot:'Пилот',free:'Без привязки'};
-const details={visual:'Без записи приветствия',voiceok:'Звук проверен',redoVoice:'Заменить приветствие',namedcheck:'Сверить приветствие',full:'Б24 на сверку',arch:'Архив без ID',audio:'Сверить звук',book:'Разворот на проверке',data:'Уточнить данные'};
-// File availability and the original spreadsheet format can differ for a draft.
-function videoTag(a){
- if(!a.row)return 'free';
- if(!a.movie)return a.status==='common'?'common':'voice';
- return ['main','pilot'].includes(a.status)?a.status:'allDrafts';
-}
-const tagName=a=>labels[videoTag(a)];
-const cardText=c=>Array.isArray(c?.text)?c.text.filter(Boolean).join(' '):c?.text||'';
-const cardSource=c=>{
- if(!c?.source||c.illustrated)return '';
- try{const u=new URL(c.source);return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch{return ''}
+const labels={
+ name:'Персональное приветствие',
+ name_order:'Персональное приветствие и оборудование клиента',
+ order:'Оборудование без приветствия',
+ common:'Общий ролик'
 };
-const credit=c=>!c?'':c.illustrated?'Авторская иллюстрация':cardSource(c)?'Фото из каталога':'';
-const formatNote=a=>a.originMode?`В таблице — ${a.cells[4]||'формат не указан'}. Рабочий формат — ${a.mode}${a.byVoice?' по озвучке':''}.`:'';
-const isSent=a=>norm(a.cells[12])==='да';
-const tests={priority:a=>a.risk,noGreeting:a=>a.noGreeting,redo:a=>a.redo,claimName:a=>a.claimName,
- draft:a=>a.byVoice,orderCard:a=>a.orderCard,illustrated:a=>a.orderCard?.illustrated,
- missingFact:a=>a.mode==='Именной с Б24'&&!a.orderCard,
- phrase:a=>a.phrase,part4:a=>a.voices.some(v=>v.batch===4),
- wave:a=>a.wave,short:a=>a.short,spread:a=>a.movie&&a.mode==='Именной с Б24'&&!a.short,
- scene:a=>a.prefilm,tempo:a=>a.speed>1,attention:a=>a.attention,clean:a=>a.clean,
- missing:a=>!a.qr,linked:a=>a.row&&a.qr,sentcheck:a=>!a.qr&&isSent(a),
- urgent:a=>a.method==='mail'&&a.status==='voice'
-};
-const progress={main:'Готовые перс.',draft:'Черновики',pilot:'Пилот',common:'Общие',remaining:'Ждём озвучку'};
-const qrMap=new Map(D.cards.map(c=>[c.qr,c]));
-const people=D.people.map(a=>({...a,...(a.qr?{idx:qrMap.get(a.qr).idx,live:qrMap.get(a.qr).live}:{}),key:'p'+a.row,name:String(a.cells[2]).trim(),company:String(a.cells[3]||'').trim(),num:String(a.cells[0]||'').trim()}));
-const cards=D.cards.map(c=>c.row?people[c.row-2]:{...c,key:'q'+c.idx,cells:new Array(17).fill(''),name:'Получатель неизвестен',company:'',num:'',mode:'—',method:'',status:'free',todo:c.voices.length?'Сверить запись без получателя':'Сверить с выданными открытками'});
-const every=people.concat(cards.filter(x=>!x.row));
-const map=new Map(every.map(a=>[a.key,a]));
-for(let a of every)a.query=norm([a.qr,a.url,a.name,a.company,a.mode,formatNote(a),a.todo,cardText(a.orderCard),a.orderCard?.kind,a.orderCard?.proof,a.orderCard?.extra,credit(a.orderCard),tagName(a),details[a.status],fmt(a),a.num,a.row&&'строка '+a.row,a.idx&&'qr '+a.idx,...a.cells,...a.voices.map(v=>v.file)].join(' '));
-const published=a=>!a.qr?'ID не указан':a.live==='personal'?'Именной ролик':'Общий ролик';
-const status=a=>`<span class="pill ${videoTag(a)}">${tagName(a)}</span>`;
+const tagName=a=>a.kind?labels[a.kind]:'Без QR';
+const status=a=>a.kind?`<span class="type-tag" data-kind="${a.kind}">${esc(tagName(a))}</span>`:'<span class="no-code">Без QR</span>';
 const ID=a=>a.row?'Строка '+a.row:'QR № '+a.idx;
-const countBy=test=>people.filter(test).length;
-const groups={registry:cards,people,remaining:people.filter(a=>videoTag(a)==='voice'),built:people.filter(a=>a.movie),common:people.filter(a=>videoTag(a)==='common')};
-const counts=Object.fromEntries(Object.keys(labels).map(key=>[key,countBy(a=>videoTag(a)===key)]));
-for(const button of $$('nav [data-go]'))button.querySelector('b').textContent=groups[button.dataset.go].length;
-const liveCount=cards.filter(c=>c.live==='personal').length;
-$('#date').textContent='Снимок · '+D.stamp+' МСК';
-$('#pub').innerHTML=`<p><b>${cards.length-liveCount}</b> из ${cards.length}</p><small>${liveCount} именных · срез ${D.liveStamp}</small>`;
-for(const [k,v] of Object.entries(progress)){
- const dest=k==='draft'?'allDrafts':k;
- const n=k==='remaining'?groups.remaining.length:counts[dest];
- $('#bar').innerHTML+=`<button title="${v} · ${n}" aria-label="${v} · ${n}" data-go="${dest}" style="flex:${n};--tone:var(--${k})"></button>`;
- $('#legend').innerHTML+=`<button data-go="${dest}" style="--tone:var(--${k})"><em></em>${v} <b>${n}</b></button>`;
-}
-const filterCounts=Object.fromEntries(Object.entries(tests).map(([k,predicate])=>[k,countBy(predicate)]));
-const filterNames={priority:'Сверить в первую очередь',noGreeting:'Без голосового приветствия',redo:'На перезапись',claimName:'Уточнить произношение или фамилию',draft:'Именные по озвучке',orderCard:'Карточка заказа',illustrated:'Авторская иллюстрация',
- phrase:'Реплика на развороте',part4:'Приветствие из партии 4',missingFact:'Уточнить факт Б24',
- wave:'Обновлено 20 декабря',short:'Пока без разворота',spread:'С разворотом',scene:'Отдельная сцена',
- attention:'Спорные записи',tempo:'Ускорена речь',clean:'Очищено начало',missing:'Без ID в таблице',
- linked:'Есть получатель',sentcheck:'Выдано без ID',urgent:'Отправка без записи'};
-const opts={...labels,...details};
-for(const [key,label] of Object.entries(filterNames))opts[key]=label+' · '+filterCounts[key];
-$('#priority').textContent=filterCounts.priority;
-const neutralBadge=null;
-const cardTotal=filterCounts.orderCard+filterCounts.missingFact;
-if(cardTotal){
- const chip=(k,t)=>`<button class="order-chip" data-go="${k}">${t} <b>${filterCounts[k]}</b></button>`;
- $('#alerts').insertAdjacentHTML('beforeend',`<div class="order-links" role="group" aria-label="Карточки и персонализация">
-  <button class="order-chip" data-go="orderCard">Карточки заказов <b>${filterCounts.orderCard} из ${cardTotal}</b></button>
-  ${chip('part4','Партия 4')}${chip('phrase','Реплика на развороте')}${chip('noGreeting','Без голоса в начале')}${chip('redo','На перезапись')}${chip('claimName','Сверить ФИО')}${chip('spread','С разворотом')}${chip('illustrated','Авторские иллюстрации')}${filterCounts.missingFact?chip('missingFact','Уточнить факт'):''}${chip('draft','Именные по озвучке')}
- </div>`);
-}
-$('#status').innerHTML='<option value="">Все статусы</option>'+Object.entries(opts).map(([v,t])=>`<option value="${v}">${t}</option>`).join('');
+const isSent=a=>norm(a.cells[12])==='да';
+const qrMap=new Map(D.cards.map(c=>[c.qr,c]));
+const people=D.people.map(a=>({...a,idx:qrMap.get(a.qr)?.idx,key:'p'+a.row,name:String(a.cells[2]||'Без имени').trim(),company:String(a.cells[3]||'').trim(),num:String(a.cells[0]||'').trim()}));
+const cards=D.cards.map(c=>c.row?people[c.row-2]:{...c,key:'q'+c.idx,cells:new Array(17).fill(''),name:'Без привязки',company:'',num:'',method:'',voices:[],todo:'Получатель не указан'});
+const every=people.concat(cards.filter(a=>!a.row));
+const map=new Map(every.map(a=>[a.key,a]));
+for(const a of every)a.query=norm([a.qr,a.url,a.name,a.company,tagName(a),fmt(a),a.num,a.row&&'строка '+a.row,a.idx&&'qr '+a.idx,a.orderCard?.kind,a.orderCard?.text,...a.cells,...a.voices.map(v=>v.file)].join(' '));
+const groups={registry:cards,people,unassigned:cards.filter(a=>!a.row),remaining:people.filter(a=>!a.qr),linked:cards.filter(a=>a.row)};
+const counts=Object.fromEntries(Object.keys(labels).map(k=>[k,cards.filter(a=>a.kind===k).length]));
+const found=D.cards.filter(x=>x.kind&&['general','personal'].includes(x.live)).length;
+for(const button of $$('[data-go]'))if(groups[button.dataset.go]&&button.querySelector('b'))button.querySelector('b').textContent=groups[button.dataset.go].length;
+$('#date').textContent='Проверено '+D.liveStamp+' МСК';
+$('#pub').innerHTML=`<p><b>${found} из ${cards.length}</b></p><small>QR проверены · ${esc(D.liveStamp.slice(-5))} МСК</small>`;
+$('#legend').innerHTML=Object.entries(labels).map(([k,label])=>`<button data-type="${k}" aria-pressed="false"><em class="dot" data-kind="${k}"></em><span>${label}</span><b>${counts[k]}</b></button>`).join('');
+for(const [k,t] of Object.entries(labels))$('#format').add(new Option(t,k));
+for(const company of [...new Set(people.map(a=>a.company).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ru')))$('#company').add(new Option(company,company));
 let view='registry',wide=false,sort='',order=1,list=[],focusKey=null;
-const filters=['status','method','batch','format'];
-const scope=()=>groups[view];
-const statusMatch=(a,v)=>!v||videoTag(a)===v||(v in details&&a.status===v)||tests[v]?.(a);
-function val(a,key){
- if(key.startsWith('c_'))return a.cells[Number(key.slice(2))];
- return ({id:view==='registry'?a.idx:a.row,person:a.name,status:tagName(a),method:fmt(a),todo:a.todo,url:a.url,company:a.company})[key];
-}
+const filters=['format','company','method','batch'];
 const collator=new Intl.Collator('ru',{numeric:true,sensitivity:'base'});
-function filter(){
- const q=norm($('#search').value),[st,method,batch,format]=filters.map(id=>$('#'+id).value);
- const scan=recognize($('#search').value); const base=scope();
- list=scan?cards.filter(a=>a.qr===scan.code):base.filter(a=>(!q||a.query.includes(q)||(q.startsWith('#')&&a.row===Number(q.slice(1))))&&statusMatch(a,st)&&
- (!method||(method==='sent'?isSent(a):a.method===method))&&(!format||a.mode===format)&&(!batch||(batch==='no'?!a.voices.length:a.voices.some(v=>String(v.batch)===batch))));
- drawResult(scan,list[0]);
- if(sort)list.sort((a,b)=>order*collator.compare(val(a,sort)??'',val(b,sort)??''));
- $('#count').textContent=`Показано ${list.length} из ${base.length}`;
- const descriptions={
-  registry:'Статус сборки и публикация по QR показаны отдельно. Нажмите на строку для сверки.',
-  people:`Персональные ${groups.built.length} · Общие ${groups.common.length} · Ждём озвучку ${groups.remaining.length}`,
-  built:`Готовые перс. ${counts.main} · Черновики ${counts.allDrafts} · Пилот ${counts.pilot}`,
-  remaining:'Нужно согласовать два обращения без имени.',
-  common:'Для этих получателей готов общий ролик.'
- };
- const help={priority:'Повтор номера, похожие записи или неполные данные. Откройте строку, чтобы увидеть причину.',
- missing:'Для этих получателей в таблице нет ID. Открытки уже выданы.',
- free:'Часть открыток уже выдали. Этот список не показывает остаток запаса.',
- phrase:'Вставлена новая реплика для разворота.',part4:'Готовы 30 новых роликов и 12 обновлённых вступлений.',
- redo:'Нужно заменить приветствие. Дождитесь проверки новой версии перед отправкой.',
- noGreeting:'В этих видео есть именная табличка, в начале звучит музыка без речи.',
- draft:'Для этих получателей есть персональная запись, хотя в исходной таблице указан общий формат.'};
- $('#description').textContent=scan?'Данные о публикации на '+D.liveStamp+' МСК':help[st]||descriptions[view];
-
- $$('.filters select').forEach(s=>s.classList.toggle('chosen',!!s.value));/*medford-s2-sync*/
-document.querySelector('.filters').dispatchEvent(new Event('report:sync'));
-/*end-medford-s2-sync*/
- $$('nav button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.go===view)));
- const head=(key,label)=>`<th scope="col" ${sort===key?'aria-sort="'+(order===1?'ascending':'descending')+'"':''}><button data-sort="${key}">${esc(label)}${sort===key?icon(order===1?'up':'down'):''}</button></th>`;
- const lead=view==='registry'?'№ QR':'Строка';
- $('#head').innerHTML='<tr>'+head('id',lead)+head('person','Получатель / компания')+head('url','URL открытки · что по QR')+head('method','Вручение')+head('status','Готовность видео')+head('todo','Что дальше')+'<th>Сверка</th></tr>';
- $('#rows').innerHTML=list.map(rowHTML).join('');
- const missingHits=view==='registry'&&q&&people.some(a=>!a.qr&&(a.query.includes(q)||q==='#'+a.row));
- $('#empty').innerHTML=missingHits?'Есть совпадения в таблице без QR. <button class="quiet" id="showMissing">Показать получателей</button>':'Ничего не найдено. <button class="quiet" data-go="people">Все получатели</button>';
- $('#empty').hidden=!!list.length;$('.scroller').scrollTop=0;
+function val(a,k){
+ if(k.startsWith('c_'))return a.cells[Number(k.slice(2))];
+ return ({id:view==='people'||view==='remaining'?a.row:a.idx,person:a.name,status:tagName(a),method:fmt(a),url:a.url,company:a.company})[k];
 }
-function urlBlock(a){
- if(!a.url)return '<span class="pill data">ID не указан</span>';
- return `<div class="qlink">${ext(a.url,'<span>https://ny.medford.ru/</span><b>'+a.qr+'</b>','url')}${square('copy','Скопировать ссылку','data-copy="'+a.key+'"')}</div>`;
-}
-function rowHTML(a){
- const lead=view==='registry'?a.idx:a.row;
- const first=`<td class="idx">${lead}${a.num?'<small title="Номер по таблице">№ '+esc(a.num)+'</small>':''}</td>`;
- const qr=`<td class="qrtd">${urlBlock(a)}${a.qr?'<small><i class="pin '+(a.live==='personal'?'on':'')+'"></i>'+published(a)+'</small>':''}</td>`;
- const sound=a.voices.length?'Партия '+a.voices[0].batch+(a.voices.length>1?' × '+a.voices.length:''):a.status==='pilot'?'Запись в пилоте':'';
- const extra=[details[a.status],a.phrase?'Реплика на развороте':'',a.orderCard?.kind,sound].filter(Boolean).join(' · ');
- const st=`<td class="statuscol">${status(a)}${extra?'<small>'+esc(extra)+'</small>':''}</td>`;
- const todo=`<td class="todo">${a.risk?'<b class="riskmark">Сверить QR</b> ':''}${esc(a.todo)}</td>`;
- const start=`<tr data-key="${a.key}" tabindex="0" aria-label="${ID(a)} · ${esc(a.name)}">${first}`;
- return start+`<td class="person"><button class="who" title="Открыть подробности">${esc(a.name)}</button><small>${esc(a.company)||(a.row?'Компания не указана':'Нет в таблице')}</small></td>${qr}<td class="delivery">${fmt(a)}${a.row?'<small>'+esc(a.mode)+'</small>':''}</td>${st}${todo}
- <td class="tools"><div class="row-links">${square('right','Открыть карточку','data-open="'+a.key+'"')}</div></td></tr>`;
-}
-function clear(){for(const id of [...filters,'search'])$('#'+id).value='';sort='';order=1;$('.scroller').scrollLeft=0}
-function go(dest){
- clear();wide=false;
- if(Object.hasOwn(groups,dest))view=dest;
- else{view=['unassigned','linked','free'].includes(dest)?'registry':'people';$('#status').value=dest==='unassigned'?'free':dest}
- filter();
- if($('#results').getBoundingClientRect().top>innerHeight*.5||$('#results').getBoundingClientRect().top<0)$('#results').scrollIntoView({block:'start'});
-}
-
-
-function silence(){for(let m of $$('audio,video'))m.pause()}
-const closeBtn=()=>square('x','Закрыть','data-close');
 function recognize(t){
  t=t.trim();
- if(!t)return null;
  if(/^[a-z0-9]{8}$/.test(t))return {code:t};
- if(/^[a-z0-9]{8}$/i.test(t)&&/\d/.test(t))return {code:''};
- if(/[:/]|ny\.medford\.ru/i.test(t)){
+ if(/^https?:|ny\.medford\.ru|:\/\//i.test(t)){
   const m=t.match(/^(?:https:\/\/)?ny\.medford\.ru\/([a-z0-9]{8})\/?(?:[?#]\S*)?$/);
-  return {code:m?.[1]||''}
+  return {code:m?.[1]||''};
  }
  return null;
 }
 function drawResult(scan,a){
  const box=$('#scan');box.hidden=!scan;
  if(!scan){box.innerHTML='';return}
- box.className=(!a?.row||a?.risk)?'caution':'';
- if(!a){box.innerHTML='<strong>Отложите открытку</strong><p>'+(scan.code?'Такого ID нет в реестре.':'Не удалось распознать ссылку на ny.medford.ru.')+' Отсканируйте QR ещё раз. Если ссылка та же, пришлите Павлу фото открытки с кодом.</p>';return}
- box.innerHTML=`<div><strong>${a.row?esc(a.name)+' · '+esc(a.company||'Без компании'):'Получатель не назначен'}</strong><p>QR № ${a.idx} · ${a.qr} · ${published(a)}</p><p>${a.row?esc(a.risk||'Сверьте имя и компанию с бумажной открыткой. Общий ролик сам по себе не подтверждает привязку.'):'Отложите до уточнения. По этому ID нет получателя в таблице.'}</p></div><button class="solid" data-open="${a.key}">${D.boards[a.row]?'Сверить с кадром':'Открыть карточку'} ${icon('arrow')}</button>`
+ box.className=a?.row?'':'caution';
+ if(!a){box.innerHTML='<strong>QR не найден</strong><p>Сверьте адрес с напечатанной открыткой и отсканируйте её ещё раз.</p>';return}
+ box.innerHTML=`<div><strong>${a.row?esc(a.name)+(a.company?' · '+esc(a.company):''):'Получатель не назначен'}</strong><p>QR № ${a.idx} · ${a.qr} · ${tagName(a)}</p><p>${a.row?'Сверьте данные с бумажной открыткой.':'По этой ссылке открывается общий ролик. Уточните получателя перед отправкой.'}</p></div><button class="solid" data-open="${a.key}">Открыть карточку ${icon('arrow')}</button>`;
 }
-function showCard(key){
- const a=map.get(key),q=qrMap.get(a.qr),screen=$('#detail'),i=list.findIndex(x=>x.key===key);
- focusKey=key;
- const frame=D.boards[a.row];
- const alert=a.risk||(!a.row?'В таблице нет получателя. Не отправляйте до уточнения привязки.':'');
- const hint=q?(a.live==='personal'?'Прослушайте обращение в ролике по ссылке и сверьте его с открыткой.':'Общее поздравление не подтверждает привязку. Сверяйте ID по ссылке с бумаги.'):'Нужна ссылка с напечатанного QR.';
- screen.innerHTML=`<div class="dialoghead"><strong>${ID(a)}${a.row&&q?' · QR № '+a.idx:''}</strong>${i>0?square('left','Назад','data-move="-1"'):''}${i+1<list.length?square('right','Далее','data-move="1"'):''}${closeBtn()}</div>
- <div class="inside">${status(a)}<h2>${esc(a.name)}</h2><div class="subline">${esc(a.company||(a.row?'Компания не указана':'Без привязки'))} · ${fmt(a)}${isSent(a)?' · Отправлено':''}</div>
- ${alert?'<p class="caution">'+esc(alert)+'</p>':''}
- <div class="paper">${q?'<img class="qrimage" alt="QR из реестра" src="'+q.image+'">':''}
- <div><b>${published(a)}</b>${urlBlock(a)}<small>По данным на ${esc(D.liveStamp)} МСК</small></div></div>
- <p>${hint}</p>
- ${frame?'<h3>Табличка из собранного ролика</h3><img class="board" alt="Кадр из ролика" src="'+frame+'">':''}
- <p class="note"><b>Что дальше</b><br>${esc(a.todo)}${a.phrase?'<br>На развороте звучит новая реплика.':''}</p>
- ${a.row?'<h3>Готовность видео</h3><p>'+esc([a.mode,details[a.status],a.noGreeting?'Без голосового приветствия':'',a.previewMix?'Временная музыка':'',a.orderCard?.kind].filter(Boolean).join(' · '))+'</p>':''}
- <p>${esc(formatNote(a))}</p><p>Если есть расхождение, отложите открытку и пришлите Павлу фото с кодом.</p></div>`;
- if(!screen.open)screen.showModal();
- screen.scrollTop=0;
+function filter(){
+ const term=$('#search').value,q=norm(term),scan=recognize(term);
+ const [format,company,method,batch]=filters.map(id=>$('#'+id).value);
+ const base=groups[view];
+ list=scan?cards.filter(a=>a.qr===scan.code):base.filter(a=>
+  (!q||(/^#\d+$/.test(q)?a.row===Number(q.slice(1)):a.query.includes(q)))&&
+  (!format||a.kind===format)&&(!company||a.company===company)&&
+  (!method||(method==='sent'?isSent(a):a.method===method))&&
+  (!batch||(batch==='no'?!a.voices.length:a.voices.some(v=>String(v.batch)===batch))));
+ drawResult(scan,list[0]);
+ if(sort)list.sort((a,b)=>order*collator.compare(val(a,sort)??'',val(b,sort)??''));
+ $('#count').textContent=`Показано ${list.length} из ${base.length}`;
+ const named=counts.name+counts.name_order,standard=people.filter(a=>a.kind==='common').length;
+ const descriptions={
+  registry:`Общий ролик открывается у ${standard} получателей и по ${groups.unassigned.length} QR без привязки.`,
+  people:`С приветствием · ${named}    Без приветствия с оборудованием · ${counts.order}    Общий · ${standard}    Без QR · ${groups.remaining.length}`,
+  unassigned:'В таблице нет получателя для этих QR. По всем ссылкам открывается общий ролик.',
+  remaining:'Открытки выданы. В таблице нет их ID, поэтому проверить ролики по QR нельзя.',
+  linked:'Для этих QR в таблице указан получатель.'
+ };
+ $('#description').textContent=scan?'Проверка печатной открытки':format?labels[format]:descriptions[view];
+ $$('.filters select').forEach(s=>s.classList.toggle('chosen',!!s.value));/*medford-s2-sync*/
+document.querySelector('.filters').dispatchEvent(new Event('report:sync'));
+/*end-medford-s2-sync*/
+ $$('nav button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.go===view)));
+ $$('[data-type]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.type===format)));
+ const head=(key,label)=>`<th scope="col" ${sort===key?'aria-sort="'+(order===1?'ascending':'descending')+'"':''}><button data-sort="${key}">${esc(label)}${sort===key?icon(order===1?'up':'down'):''}</button></th>`;
+ const byRow=view==='people'||view==='remaining';
+ const start=head('id',byRow?'Строка':'№ QR');
+ $('#head').innerHTML='<tr>'+start+(wide?head('url','URL открытки')+head('status','Тип ролика')+D.headers.map((h,i)=>head('c_'+i,i===4?'Формат в исходной таблице':h)).join(''):
+ head('person','Получатель / компания')+head('status','Тип ролика')+head('url','Ссылка с QR')+head('method','Вручение')+'<th>Просмотр</th>')+'</tr>';
+ $('#rows').innerHTML=list.map(a=>rowHTML(a,byRow)).join('');
+ const other=q&&!scan&&people.some(a=>!a.qr&&(a.query.includes(q)||q==='#'+a.row));
+ $('#empty').innerHTML=other&&!byRow?'Есть совпадения в таблице без QR. <button class="quiet" id="showMissing">Показать получателей</button>':'Ничего не найдено. <button class="quiet" data-go="registry">Все QR</button>';
+ $('#empty').hidden=!!list.length;$('.scroller').scrollTop=0;
+ if($('#csv')){
+  $('#csv').disabled=!list.length;
+  $('table').classList.toggle('wide',wide);
+  $('#allcols').setAttribute('aria-pressed',String(wide));
+  $('#allcols').innerHTML=icon('cols')+(wide?'Краткий вид':'Все столбцы');
+ }
+}
+function urlBlock(a){
+ if(!a.url)return '<span class="no-code">ID не указан</span>';
+ return `<div class="qlink">${ext(a.url,'<span>https://ny.medford.ru/</span><b>'+a.qr+'</b>','url')}${square('copy','Скопировать ссылку','data-copy="'+a.key+'"')}</div>`;
+}
+function rowHTML(a,byRow){
+ const lead=byRow?a.row:a.idx;
+ const num=byRow&&a.idx?'QR № '+a.idx:a.row&&!byRow?'Стр. '+a.row:'';
+ const first=`<td class="idx">${lead}${num?'<small>'+num+'</small>':''}</td>`;
+ const qr=`<td class="qrtd">${urlBlock(a)}</td>`;
+ const st=`<td class="statuscol">${status(a)}</td>`;
+ const start=`<tr data-key="${a.key}" tabindex="0" aria-label="${ID(a)} · ${esc(a.name)}">${first}`;
+ if(wide)return start+qr+st+a.cells.map((v,i)=>`<td>${esc(i===1?a.qr:v)||'—'}</td>`).join('')+'</tr>';
+ return start+`<td class="person"><button class="who" title="Открыть подробности">${esc(a.name)}</button><small>${esc(a.company)||(a.row?'Компания не указана':'Получатель не назначен')}</small></td>${st}${qr}<td class="delivery">${fmt(a)}${isSent(a)?'<small>Отправлено</small>':''}</td>
+ <td class="tools"><div class="row-links">${rowTools(a)}${square('right','Открыть карточку','data-open="'+a.key+'"')}</div></td></tr>`;
+}
+function clear(){for(const id of [...filters,'search'])$('#'+id).value='';sort='';order=1;$('.scroller').scrollLeft=0}
+function go(dest){
+ clear();wide=false;
+ if(Object.hasOwn(labels,dest)){view='registry';$('#format').value=dest}
+ else view=Object.hasOwn(groups,dest)?dest:'registry';
+ filter();
+ if($('#results').getBoundingClientRect().top>innerHeight*.5||$('#results').getBoundingClientRect().top<0)$('#results').scrollIntoView({block:'start'});
+}
+const closeBtn=()=>square('x','Закрыть','data-close');
+const panel=(title,body)=>{let el=$('#info');el.innerHTML=`<div class="dialoghead"><strong>${title}</strong>${closeBtn()}</div><div class="inside">${body}</div>`;el.showModal()};
+function showCard(k,autoplay=false){
+ focusKey=k;const a=map.get(k),pos=list.indexOf(a),q=qrMap.get(a.qr),el=$('#detail');
+ const header=`<div class="dialoghead"><strong>${a.idx?'QR № '+a.idx:'Без QR'}${a.row?' · Строка '+a.row:''}</strong>${pos>0?square('left','Назад','data-move="-1"'):''}${pos+1<list.length?square('right','Далее','data-move="1"'):''}${closeBtn()}</div>`;
+ const paper=q?`<div class="paper"><button data-zoom="${q.qr}" title="Увеличить QR-код"><img class="qrimage" src="${q.image}" alt="QR ${q.qr}"></button><div><b>Ссылка проверена</b>${urlBlock(a)}<small>${esc(D.liveStamp)} МСК</small></div></div>`:'<p class="caution">Открытка выдана. В таблице нет ID для проверки ссылки.</p>';
+ const warning=!a.row?'У этого QR нет получателя в таблице. Проверьте привязку перед отправкой.':a.risk;
+ const hint=a.kind==='common'?'Сверьте ID с бумажной открыткой. В общем поздравлении нет имени.':a.kind==='order'?'В ролике есть разворот с оборудованием клиента. В начале звучит музыка без обращения.':a.kind==='name_order'?'В начале звучит именное приветствие. На развороте показано оборудование или выполненные для клиента работы.':a.kind==='name'?'В начале звучит именное приветствие.':'';
+ el.innerHTML=header+`<div class="inside">${status(a)}<h2>${esc(a.name)}</h2><div class="subline">${[a.company,a.method?fmt(a):'',isSent(a)?'Отправлено':''].filter(Boolean).map(esc).join(' · ')}</div>
+ ${paper}${warning?'<p class="caution">'+esc(warning)+'</p>':''}
+ ${hint?'<p>'+esc(hint)+'</p>':''}${cardContent(a,q)}</div>`;
+ if(!el.open)el.showModal();el.scrollTop=0;
+ if(autoplay){const z=el.querySelector('audio');if(z){z.scrollIntoView({block:'center'});z.play().catch(()=>{})}}
 }
 $('#review').onclick=()=>{go('registry');$('#search').focus({preventScroll:true});$('#lookup').scrollIntoView({block:'center'})};
-$('#sources').onclick=()=>{
- const info=$('#info');
- info.innerHTML=`<div class="dialoghead"><strong>Проверка перед отправкой</strong>${closeBtn()}</div><div class="inside">
- <p>1. Возьмите несколько открыток из разных стопок. Сканируйте напечатанный QR камерой телефона и скопируйте адрес.</p>
- <p>2. Вставьте полную ссылку в поиск. Сопоставьте получателя, компанию и надпись в кадре с бумажной открыткой и списком отправки. Порядковые номера могут повторяться.</p>
- <p>3. Откройте ссылку с бумаги. Если есть именной ролик, проверьте обращение. Пока по ссылке общий ролик, сверяйте ID. При расхождении отложите открытку и пришлите Павлу фото QR.</p>
- <h3>Как читать статусы</h3><p>«Персональные» включают основные именные ролики, черновики и пилот. «Общие» — получатели общего ролика. Сводка учитывает обе группы. Во вкладке «Ждём озвучку» остались те, для кого ролик ещё не собран. Публикацию видно под каждой ссылкой.</p>
- <p>«Без привязки» означает, что ID нет в таблице получателей. Часть открыток уже выдали, точный остаток запаса неизвестен.</p>
- <p class="note">Сборка · ${esc(D.stamp)} МСК<br>Таблица · ${esc(D.sourceStamp)} МСК<br>Сервер · ${esc(D.liveStamp)} МСК</p><p>Это снимок на момент выгрузки. Обновления появятся по той же ссылке после новой выгрузки. Ссылку не пересылайте.</p></div>`;
- info.showModal()
+$('#sources').onclick=()=>panel('Как сверить открытку',`<p>1. Выберите несколько открыток из разных стопок перед передачей курьеру. Отсканируйте QR камерой телефона.</p><p>2. Вставьте ссылку в поиск. Сравните имя и компанию с открыткой и списком отправки.</p><p>3. Запустите ролик по напечатанной ссылке. Проверьте обращение и разворот, если они предусмотрены. Если что-то не совпало, отложите открытку и передайте Павлу фото с QR.</p>
+ <h3>Типы роликов</h3><p>У каждого QR один тип. В категорию оборудования входят также развороты с обслуживанием, обучением и совместными проектами.</p><p>В реестре учтены все QR, включая коды без привязки. В списке получателей есть четыре строки без QR. По ним нельзя определить тип ролика.</p>
+ ${sourceLinks()}<p class="note">Таблица · ${esc(D.sourceStamp)} МСК<br>Проверка ссылок · ${esc(D.liveStamp)} МСК<br>Обновление отчёта · ${esc(D.stamp)} МСК</p>`);
+$('#reset').onclick=()=>{clear();filter()};
+$('#search').oninput=()=>{const t=$('#search').value;if(recognize(t)){clear();view='registry';$('#search').value=t}filter()};
+for(const id of filters)$('#'+id).onchange=()=>{
+ if(recognize($('#search').value))$('#search').value='';
+ if(id==='format'&&$('#format').value&&['remaining','unassigned'].includes(view))view='registry';
+ filter()
 };
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-type]');
+ if(b)go(b.getAttribute('aria-pressed')==='true'?'registry':b.dataset.type);
+});
+
+function rowTools(a){
+ return a.url?ext(a.url,icon('play')+'<span class="sr">Открыть ролик</span>','square watch'):'';
+}
+function sourceLinks(){return ''}
+function cardContent(a,q){
+ const frame=D.boards[a.row];
+ return (a.url?'<div class="flex">'+ext(a.url,icon('play')+'Смотреть ролик','solid')+'</div>':'')+
+  (frame?'<h3>Кадр из ролика</h3><img class="board" alt="Табличка в начале ролика" src="'+frame+'">':'');
+}
 
 let feedback;
 function toast(t){$('#toast').textContent=t;clearTimeout(feedback);feedback=setTimeout(()=>$('#toast').textContent='',2300)}
@@ -388,28 +428,18 @@ async function copyValue(a,btn){
 }
 
 
-$('#reset').onclick=()=>{clear();filter()};
-$('#search').oninput=()=>{let t=$('#search').value;if(recognize(t)){clear();view='registry';$('#search').value=t}filter()};for(const id of filters)$('#'+id).onchange=()=>{
- if(recognize($('#search').value))$('#search').value='';
- if(id==='status'){
-  const st=$('#status').value;
-  const target=st==='common'?'common':['priority','missing','sentcheck','draft','orderCard','illustrated','phrase','part4','wave','missingFact','spread','noGreeting','redo','claimName'].includes(st)?'people':['free','linked'].includes(st)?'registry':null;
-  if(target&&view!==target){view=target;sort='';order=1}
-  else if(st&&!target&&['remaining','built','common'].includes(view)&&!scope().some(a=>statusMatch(a,st))){view='people';sort='';order=1}
- }
- filter()
-};
 function shift(n){let i=list.findIndex(a=>a.key===focusKey);if(list[i+n])showCard(list[i+n].key)}
 document.addEventListener('click',e=>{
  if(e.target.closest('a, audio, video, summary, input, select'))return;
  const b=e.target.closest('button');
  if(b){const t=b.dataset;
   if(b.id==='showMissing'){let term=$('#search').value;clear();view='people';$('#search').value=term;filter();return}
+  if(t.zoom){const q=qrMap.get(t.zoom);panel('QR № '+q.idx+' · '+q.qr,'<img class="enlarged" width="410" height="410" src="'+q.image+'" alt="QR '+q.qr+'"><p class="flex">'+ext(q.url,q.url)+'<a class="soft" href="'+q.image+'" download="'+q.qr+'.png">Сохранить PNG</a></p>');return}
   if(t.go)return go(t.go);
   if(t.copy)return copyValue(map.get(t.copy),b);
   if(t.sort){order=t.sort===sort?-order:1;sort=t.sort;filter();return}
   if(t.move)return shift(Number(t.move));
-  if(t.open)return showCard(t.open);
+  if(t.open||t.sound)return showCard(t.open||t.sound,!!t.sound);
   if('close' in t)return b.closest('dialog').close();
  }
  const row=e.target.closest('tr[data-key]');if(row)showCard(row.dataset.key)
@@ -537,8 +567,6 @@ panel.classList.add('enhanced');
 
 })();
 /*end-medford-s2-init*/
-
-
 }
 function locked(msg) {
  document.getElementById('message').textContent=msg; document.getElementById('gate').id='locked'
