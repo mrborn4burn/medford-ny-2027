@@ -51,6 +51,11 @@ dialog{color:var(--ink);width:min(580px,96vw);max-width:100%;max-height:92dvh;bo
 }
 
 .order-still{display:block;width:100%;max-width:450px;margin:12px auto;border-radius:10px;height:auto;box-shadow:0 2px 10px #1a22381a}
+@media(max-width:1120px){.tabs{flex-wrap:wrap;gap:4px}.actions{padding:5px 0}}
+ @media(max-width:530px){.tabs nav{grid-template-columns:1fr 1fr 1fr 1fr 1fr 1fr;gap:0 2px}
+ .tabs nav button:nth-child(n+3){height:58px;flex-direction:column;gap:3px}}
+ @media(max-width:380px){.tabs nav{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .tabs nav button:nth-child(n+3){font-size:clamp(10px,3.2vw,12px)}}
 
 #gate,#locked{max-width:480px;margin:15vh auto;padding:34px;background:white;border-radius:18px;box-shadow:0 12px 40px #17426912}
 #gate small,#locked small{font-weight:800;color:var(--teal);letter-spacing:1.5px}
@@ -206,7 +211,7 @@ const tests={priority:a=>a.risk,noGreeting:a=>a.noGreeting,redo:a=>a.redo,claimN
  missing:a=>!a.qr,linked:a=>a.row&&a.qr,sentcheck:a=>!a.qr&&isSent(a),
  urgent:a=>a.method==='mail'&&a.status==='voice'
 };
-const progress={main:'Готовые перс.',draft:'Черновики',pilot:'Пилот',common:'Общий',remaining:'Ждём озвучку'};
+const progress={main:'Готовые перс.',draft:'Черновики',pilot:'Пилот',common:'Общие',remaining:'Ждём озвучку'};
 const qrMap=new Map(D.cards.map(c=>[c.qr,c]));
 const people=D.people.map(a=>({...a,...(a.qr?{idx:qrMap.get(a.qr).idx,live:qrMap.get(a.qr).live}:{}),key:'p'+a.row,name:String(a.cells[2]).trim(),company:String(a.cells[3]||'').trim(),num:String(a.cells[0]||'').trim()}));
 const cards=D.cards.map(c=>c.row?people[c.row-2]:{...c,key:'q'+c.idx,cells:new Array(17).fill(''),name:'Получатель неизвестен',company:'',num:'',mode:'—',method:'',status:'free',todo:c.voices.length?'Сверить запись без получателя':'Сверить с выданными открытками'});
@@ -267,7 +272,7 @@ function filter(){
  $('#count').textContent=`Показано ${list.length} из ${base.length}`;
  const descriptions={
   registry:'Статус сборки и публикация по QR показаны отдельно. Нажмите на строку для сверки.',
-  people:`С видео ${groups.built.length} · Ждём озвучку ${counts.voice} · Общий ${counts.common}`,
+  people:`Персональные ${groups.built.length} · Общие ${groups.common.length} · Ждём озвучку ${groups.remaining.length}`,
   built:`Готовые перс. ${counts.main} · Черновики ${counts.allDrafts} · Пилот ${counts.pilot}`,
   remaining:'Нужно согласовать два обращения без имени.',
   common:'Для этих получателей готов общий ролик.'
@@ -365,7 +370,7 @@ $('#sources').onclick=()=>{
  <p>1. Возьмите несколько открыток из разных стопок. Сканируйте напечатанный QR камерой телефона и скопируйте адрес.</p>
  <p>2. Вставьте полную ссылку в поиск. Сопоставьте получателя, компанию и надпись в кадре с бумажной открыткой и списком отправки. Порядковые номера могут повторяться.</p>
  <p>3. Откройте ссылку с бумаги. Если есть именной ролик, проверьте обращение. Пока по ссылке общий ролик, сверяйте ID. При расхождении отложите открытку и пришлите Павлу фото QR.</p>
- <h3>Как читать статусы</h3><p>«С видео» включает готовые именные ролики, черновики и пилот. Отдельно показаны общий ролик и получатели, для которых ждём запись. Публикацию видно под каждой ссылкой.</p>
+ <h3>Как читать статусы</h3><p>«Персональные» включают основные именные ролики, черновики и пилот. «Общие» — получатели общего ролика. Сводка учитывает обе группы. Во вкладке «Ждём озвучку» остались те, для кого ролик ещё не собран. Публикацию видно под каждой ссылкой.</p>
  <p>«Без привязки» означает, что ID нет в таблице получателей. Часть открыток уже выдали, точный остаток запаса неизвестен.</p>
  <p class="note">Сборка · ${esc(D.stamp)} МСК<br>Таблица · ${esc(D.sourceStamp)} МСК<br>Сервер · ${esc(D.liveStamp)} МСК</p><p>Это снимок на момент выгрузки. Обновления появятся по той же ссылке после новой выгрузки. Ссылку не пересылайте.</p></div>`;
  info.showModal()
