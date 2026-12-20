@@ -2,7 +2,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; media-src https://ny.medford.ru/media/; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Medford · Новогодние открытки 2027</title><link rel="icon" href="data:,">
 <style>:root{--ink:#142942;--muted:#61738a;--edge:#dce5ee;--blue:#0a6494;--teal:#008782;--main:#00968c;--draft:#7872d7;--pilot:#2962bb;--common:#91a7bf;--remaining:#e5a245;--paper:#f3f6fa;font:14px/1.42 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
 *{box-sizing:border-box}body,h1,h2,h3,p{margin:0}body{background:var(--paper)}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{background:none;border:0;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;text-align:inherit;font-weight:500}button,a{transition:color .15s,background .15s}button:hover,a:hover{color:#037c93}button:disabled{opacity:.4;cursor:default}a{color:var(--blue);text-underline-offset:3px;text-decoration:none}a:hover{text-decoration:underline}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,tr:focus-visible{outline:3px solid #26aec6;outline-offset:2px}svg.icon{width:17px;height:17px;flex:none;vertical-align:middle}button svg{pointer-events:none}
@@ -237,6 +237,37 @@ a.square{display:inline-flex;align-items:center;justify-content:center}
 }
 @media(max-width:410px){.typelist button{font-size:12px}.live #pub small{max-width:138px}.tabs{padding:0 10px}nav button{font-size:12px}.qdata button{font-size:12px;gap:4px}.composition{gap:10px}}
 
+.review-player{margin:15px 0 17px;border-radius:14px;border:1px solid var(--edge);padding:12px;background:#f6f9fc}
+.review-modes,.review-parts,.review-parts button,.review-modes button{display:flex;align-items:center;justify-content:center}
+.review-player .review-modes{gap:9px}
+.review-player .review-modes button{flex:1 1 0;min-height:40px;padding:5px 10px;gap:7px;font-size:13px;line-height:1.25}
+.review-modes button small{font-weight:550;font-size:12px;opacity:.95;color:inherit;margin:0}
+.review-player[data-mode=full] [data-preview-mode=full]{color:white;background:var(--teal);border-color:var(--teal)}
+.review-player[data-mode=full] [data-preview-mode=quick]{background:white;color:var(--ink);border:1px solid var(--edge)}
+.review-player [aria-pressed=true]{box-shadow:0 0 0 2px #00878222}
+.review-frame:not([hidden]){display:flex;margin:11px 0 0;justify-content:center;align-items:center;overflow:hidden;border-radius:11px;background:#0b1523}
+.review-frame video{width:100%;height:clamp(225px,calc(100dvh - 355px),650px);object-fit:contain;background:#0b1523;display:block}
+.review-frame video:fullscreen{width:100%;height:100%}
+.review-parts{margin:8px 0 -3px;gap:8px;color:var(--muted);font-size:12px}
+.review-parts button{border-radius:7px;padding:6px 8px;gap:7px;line-height:1.35}
+.review-parts time{white-space:nowrap;color:#52667f;font-size:11px;font-weight:450}
+.review-parts button:hover,.review-parts [aria-current=true]{background:#e0f3f1;color:#08695f}
+.review-parts [aria-current=true] time{color:#08695f}
+.review-message{font-size:12px;text-align:center;font-weight:550;color:#3d536f;margin:7px 0 0}
+.review-message:empty{display:none}
+.review-player[data-state=ended] .review-message{color:#08746a}
+.review-player[data-state=failed] .review-message{color:#a34212}
+@media(max-width:540px){
+ .review-player{padding:9px;margin-top:12px}
+ .review-player .review-modes{gap:6px}
+ .review-player .review-modes button{font-size:12px;min-height:42px;padding:5px 3px;gap:4px;white-space:normal}
+ .review-modes button small{font-size:11px;white-space:nowrap}
+ .review-parts{gap:3px;margin-top:6px}
+ .review-parts button{flex-wrap:wrap;gap:1px 8px;padding:4px 6px;min-height:35px}
+ .review-frame video{height:clamp(180px,calc(100dvh - 338px),148vw)}
+}
+@media(max-height:540px){.review-frame video{height:calc(100dvh - 152px);min-height:140px}}
+
 </style></head>
 <body><main id="gate"><small>MEDFORD &nbsp; / &nbsp; 2027</small><h1>Новогодние открытки</h1>
 <p id="message" role="status">Открываем отчёт…</p><noscript>Для просмотра включите JavaScript.</noscript></main>
@@ -379,12 +410,15 @@ function go(dest){
 const closeBtn=()=>square('x','Закрыть','data-close');
 const panel=(title,body)=>{let el=$('#info');el.innerHTML=`<div class="dialoghead"><strong>${title}</strong>${closeBtn()}</div><div class="inside">${body}</div>`;el.showModal()};
 function showCard(k,autoplay=false){
+ releasePreview();
+ $$('#detail audio').forEach(audio=>audio.pause());
  focusKey=k;const a=map.get(k),pos=list.indexOf(a),q=qrMap.get(a.qr),el=$('#detail');
  const header=`<div class="dialoghead"><strong>${a.idx?'QR № '+a.idx:'Без QR'}${a.row?' · Строка '+a.row:''}</strong>${pos>0?square('left','Назад','data-move="-1"'):''}${pos+1<list.length?square('right','Далее','data-move="1"'):''}${closeBtn()}</div>`;
  const paper=q?`<div class="paper"><button data-zoom="${q.qr}" title="Увеличить QR-код"><img class="qrimage" src="${q.image}" alt="QR ${q.qr}"></button><div><b>Ссылка проверена</b>${urlBlock(a)}<small>${esc(D.liveStamp)} МСК</small></div></div>`:'<p class="caution">Открытка выдана. В таблице нет ID для проверки ссылки.</p>';
  const warning=!a.row?'У этого QR нет получателя в таблице. Проверьте привязку перед отправкой.':a.risk;
  const hint=a.kind==='common'?'Сверьте ID с бумажной открыткой. В общем поздравлении нет имени.':a.kind==='order'?'В ролике есть разворот с оборудованием клиента. В начале звучит музыка без обращения.':a.kind==='name_order'?'В начале звучит именное приветствие. На развороте показано оборудование или выполненные для клиента работы.':a.kind==='name'?'В начале звучит именное приветствие.':'';
  el.innerHTML=header+`<div class="inside">${status(a)}<h2>${esc(a.name)}</h2><div class="subline">${[a.company,a.method?fmt(a):'',isSent(a)?'Отправлено':''].filter(Boolean).map(esc).join(' · ')}</div>
+ ${reviewControls(a)}
  ${paper}${warning?'<p class="caution">'+esc(warning)+'</p>':''}
  ${hint?'<p>'+esc(hint)+'</p>':''}${cardContent(a,q)}</div>`;
  if(!el.open)el.showModal();el.scrollTop=0;
@@ -406,14 +440,164 @@ document.addEventListener('click',e=>{
  if(b)go(b.getAttribute('aria-pressed')==='true'?'registry':b.dataset.type);
 });
 
-function rowTools(a){
- return a.url?ext(a.url,icon('play')+'<span class="sr">Открыть ролик</span>','square watch'):'';
+// Frames in the 24 fps masters. A fragment ends just before the last boundary.
+const greeting={title:'Приветствие',start:0,end:144/24};
+const equipment={title:'Оборудование',start:410/24,end:579/24};
+const fragments={
+ name:[greeting],
+ name_order:[greeting,equipment],
+ order:[equipment],
+ common:[{title:'Общее приветствие',start:0,end:97/24}]
+};
+let currentPreview=null;
+function reviewButton(a){
+ if(!a.qr||!a.kind)return '';
+ const label='Быстрая проверка · '+fragments[a.kind].map(f=>f.title).join(' → ');
+ return `<button class="square watch" title="${esc(label)}" aria-label="${esc(label)}" data-review="${a.key}">${icon('play')}</button>`;
+}
+function stamp(t){return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')}
+function reviewControls(a){
+ if(!a.qr||!a.kind)return '';
+ const clips=fragments[a.kind],seconds=Math.round(clips.reduce((v,x)=>v+x.end-x.start,0));
+ return `<section class="review-player" aria-label="Проверка ролика" data-state="idle">
+ <div class="review-modes">
+  <button type="button" class="solid" data-preview-mode="quick" aria-pressed="false">${icon('play')}<span>Проверить</span><small>${seconds} с</small></button>
+  <button type="button" class="soft" data-preview-mode="full" aria-pressed="false">Смотреть целиком</button>
+ </div>
+ <div class="review-frame" hidden></div>
+ <div class="review-parts" aria-label="Фрагменты">${clips.map((clip,i)=>`<button type="button" data-fragment="${i}" aria-label="Показать фрагмент · ${clip.title}"><span>${clip.title}</span> <time>${stamp(clip.start)}–${stamp(clip.end)}</time></button>`).join('<span class="through" aria-hidden="true">→</span>')}</div>
+ <div class="review-message" role="status" aria-live="polite"></div>
+ </section>`;
+}
+function releasePreview(){
+ if(!currentPreview)return;
+ const {video,stop,scope}=currentPreview;
+ currentPreview=null;
+ stop();scope.abort();
+ video.pause();video.removeAttribute('src');video.load();video.remove();
+}
+function beginPreview(a,mode,index=0){
+ const section=$('#detail .review-player');
+ if(!section||!a?.qr||a.key!==focusKey)return;
+ const clips=fragments[a.kind];
+ if(!clips?.[index])return;
+ const frame=section.querySelector('.review-frame');
+ const message=section.querySelector('.review-message');
+ const show=(state,text)=>{section.dataset.state=state;message.textContent=text};
+ const src=previewSource(a);
+ if(!src){show('failed','Ссылка на видео изменилась. Обновите дашборд или откройте QR ниже.');return}
+ const existing=currentPreview?.section===section?currentPreview:null;
+ const video=existing?.video||document.createElement('video');
+ if(existing){existing.scope.abort();existing.stop();video.pause()}
+ else{
+  releasePreview();
+  video.playsInline=true;video.controls=true;video.preload='metadata';
+  video.setAttribute('aria-label','Поздравление · '+a.name);
+  frame.hidden=false;frame.replaceChildren(video);
+ }
+ const scope=new AbortController();
+ const listen=(key,fn)=>video.addEventListener(key,fn,{signal:scope.signal});
+ let timer,clip=index,finished=false;
+ const quick=mode==='quick';
+ const stop=()=>clearTimeout(timer);
+ const state={video,stop,scope,section};
+ currentPreview=state;
+ const active=()=>currentPreview===state&&$('#detail').open&&section.isConnected;
+ const part=()=>clips[clip];
+ const now=()=>quick?part().title:'Весь ролик';
+ const mark=()=>{
+  section.dataset.mode=mode;
+  section.querySelectorAll('[data-preview-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.previewMode===mode)));
+  section.querySelectorAll('[data-fragment]').forEach((b,i)=>b.setAttribute('aria-current',String(quick&&clip===i)));
+ };
+ const ended=()=>{
+  finished=true;stop();video.pause();
+  show('ended',quick?'Проверка завершена':'Ролик закончился');
+ };
+ function position(t){
+  if(!active())return;
+  if(Math.abs(video.currentTime-t)>.001)video.currentTime=t;
+ }
+ function tick(){
+  stop();
+  if(!active()||!quick||finished||video.paused||video.seeking||video.readyState<2)return;
+  const delta=part().end-video.currentTime;
+  if(delta>.001){
+   timer=setTimeout(tick,Math.min(250,Math.max(8,1000*delta/Math.max(.1,video.playbackRate))));
+   return;
+  }
+  if(clip+1<clips.length){
+   clip++;mark();show('seeking','Переход к оборудованию…');
+   position(part().start);
+  }else{
+   ended();
+   // Keep the final picture of this fragment visible, not the next shot.
+   position(part().end-1/48);
+  }
+ }
+ listen('timeupdate',tick);
+ listen('ratechange',tick);
+ listen('play',()=>{
+  if(!active())return;
+  if(finished){
+   finished=false;
+   if(quick){clip=0;mark();position(part().start)}
+  }
+ });
+ listen('playing',()=>{if(active()&&!finished){show('playing',now());tick()}});
+ listen('waiting',()=>{if(active()&&!finished)show('waiting','Загружаем видео…')});
+ listen('pause',()=>{stop();if(active()&&!finished&&!video.error)show('paused','Пауза · '+now())});
+ listen('seeking',()=>{stop()});
+ listen('seeked',()=>{
+  if(!active()||!quick||finished)return;
+  const t=video.currentTime;
+  const valid=clips.findIndex(s=>t>=s.start-.015&&t<s.end);
+  if(valid>=0&&valid!==clip){clip=valid;mark()}
+  if(t<part().start-.015){position(part().start);return}
+  if(!video.paused){show('playing',now());tick()}
+ });
+ listen('ended',()=>{if(active()&&!finished)ended()});
+ listen('error',()=>{if(active()){stop();show('failed','Не удалось загрузить видео. Попробуйте ещё раз или откройте ссылку с QR ниже.')}});
+ const start=quick?part().start:0;
+ mark();show('loading','Загружаем видео…');
+ if(!existing||video.error)video.src=src;
+ if(!video.readyState)listen('loadedmetadata',()=>{if(active()&&start>0&&video.currentTime<start-.015)position(start)});
+ position(start);
+ // Keep play() in the original click handler so mobile browsers allow sound.
+ video.play().catch(e=>{
+  if(active()&&!video.error&&e.name!=='AbortError')show('paused','Нажмите ▶ на самом видео, чтобы продолжить просмотр.');
+ });
+ const dialog=$('#detail');
+ const top=section.getBoundingClientRect().top;
+ const screenTop=dialog.querySelector('.dialoghead').getBoundingClientRect().bottom;
+ if(top<screenTop||frame.getBoundingClientRect().bottom>window.innerHeight-16)dialog.scrollTop+=top-screenTop-8;
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-review],button[data-preview-mode],button[data-fragment]');
+ if(!b)return;
+ // The table's row handler would reopen the same card and dispose its player.
+ e.stopImmediatePropagation();
+ if(b.dataset.review){
+  showCard(b.dataset.review);
+  beginPreview(map.get(b.dataset.review),'quick');
+ }else beginPreview(map.get(focusKey),b.dataset.previewMode||'quick',Number(b.dataset.fragment||0));
+});
+const reviewDialog=$('#detail');
+reviewDialog.addEventListener('click',e=>{
+ if(e.target.closest('[data-close]'))releasePreview();
+});
+reviewDialog.addEventListener('cancel',releasePreview);
+reviewDialog.addEventListener('close',()=>{if(!reviewDialog.open)releasePreview()});
+
+function rowTools(a){return reviewButton(a)}
+function previewSource(a){
+ const code=qrMap.get(a.qr)?.digest;
+ return /^[a-f0-9]{64}$/.test(code)?'https://ny.medford.ru/media/'+code+'.mp4':'';
 }
 function sourceLinks(){return ''}
 function cardContent(a,q){
  const frame=D.boards[a.row];
- return (a.url?'<div class="flex">'+ext(a.url,icon('play')+'Смотреть ролик','solid')+'</div>':'')+
-  (frame?'<h3>Кадр из ролика</h3><img class="board" alt="Табличка в начале ролика" src="'+frame+'">':'');
+ return frame?'<h3>Кадр из ролика</h3><img class="board" alt="Табличка в начале ролика" src="'+frame+'">':'';
 }
 
 let feedback;
@@ -445,7 +629,7 @@ document.addEventListener('click',e=>{
  const row=e.target.closest('tr[data-key]');if(row)showCard(row.dataset.key)
 });
 for(const m of $$('dialog')){
- m.onclose=()=>{m.querySelectorAll('video,audio').forEach(z=>z.pause());m.innerHTML=''};
+ m.onclose=()=>{if(m.open)return;m.querySelectorAll('video,audio').forEach(z=>z.pause());m.innerHTML=''};
  m.addEventListener('click',e=>{if(e.target===m){const r=m.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)m.close()}})
 }
 document.addEventListener('play',e=>{$$('audio,video').forEach(m=>{if(m!==e.target)m.pause()})},true);
